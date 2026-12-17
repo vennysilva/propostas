@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>4x4 · Compras e stock · v5</title>
+<meta name="description" content="Painel de compras e stock da 4x4 Multitrabalhos, do pedido de material à estatística do fornecedor.">
+<meta name="theme-color" content="#0c110e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./app/icone-192.png">
+<link rel="apple-touch-icon" href="./app/icone-180.png">
+<link rel="stylesheet" href="./app/base.css">
+<link rel="stylesheet" href="./app/compras.css">
+<link rel="stylesheet" href="./app/armazem.css">
+<link rel="stylesheet" href="./app/painel.css">
+
+</head>
+<body>
+<header class="topo">
+  <img src="./app/marca.png" alt="4x4 Multitrabalhos">
+  <div>
+    <h1>Compras e stock</h1>
+    <p class="sub">Do pedido de material à estatística do fornecedor, num só registo.</p>
+  </div>
+  <div class="busca">
+    <label for="busca">Procurar material, obra ou pedido</label>
+    <input id="busca" type="text" autocomplete="off" placeholder="Pladur, parafuzos inoks, obra, n.º de pedido">
+    <div class="busca-res" id="busca-res" hidden></div>
+  </div>
+  <button class="sino" id="sino" type="button" aria-label="Abrir os avisos"><span>Avisos</span><i id="sino-n">0</i></button>
+</header>
+<div class="demo" id="modo"><span>A abrir o painel…</span></div>
+<div id="ligacao" role="status" hidden></div>
+
+<nav class="abas" role="tablist" aria-label="Quem está a usar">
+  <button role="tab" data-aba="pedir" aria-selected="true"><span class="lg">Quem pede</span><span class="ct">Pedir</span><i data-conta="pedir"></i></button>
+  <button role="tab" data-aba="armazem" aria-selected="false"><span class="lg">Logística e armazém</span><span class="ct">Armazém</span><i data-conta="armazem"></i></button>
+  <button role="tab" data-aba="compras" aria-selected="false"><span class="lg">Compras</span><span class="ct">Compras</span><i data-conta="compras"></i></button>
+  <button role="tab" data-aba="gerencia" aria-selected="false"><span class="lg">Gerência</span><span class="ct">Gerência</span><i data-conta="gerencia"></i></button>
+  <button role="tab" data-aba="obra" aria-selected="false"><span class="lg">Gestão de obra</span><span class="ct">Obra</span><i data-conta="obra"></i></button>
+  <button role="tab" data-aba="relatorio" aria-selected="false"><span class="lg">Relatório e estatística</span><span class="ct">Relatório</span><i data-conta="relatorio"></i></button>
+</nav>
+<div class="resumo" id="resumo" aria-label="Indicadores de hoje"></div>
+
+<section class="percurso" id="percurso" aria-label="Onde está o pedido em foco"></section>
+
+<main>
+  <section class="vista" id="v-pedir"></section>
+  <section class="vista" id="v-armazem" hidden></section>
+  <section class="vista" id="v-compras" hidden></section>
+  <section class="vista" id="v-gerencia" hidden></section>
+  <section class="vista" id="v-obra" hidden></section>
+  <section class="vista" id="v-relatorio" hidden></section>
+</main>
+<footer><span>4x4 Multitrabalhos · Compras e stock · v5</span>
+<button class="bt fino" data-ui="instalar">Instalar no telemóvel</button>
+<button class="bt fino" data-ui="actualizar">Atualizar</button>
+</footer>
+
+<aside class="gaveta" id="gaveta" hidden aria-label="Avisos">
+  <header><h3>Avisos</h3><button class="bt fino" id="gaveta-fechar" type="button">Fechar</button></header>
+  <div class="corpo" id="gaveta-corpo"></div>
+</aside>
+<div class="veu" id="veu" hidden><div class="dialogo" id="dialogo" role="dialog" aria-modal="true"></div></div>
+<div class="torrada" id="torrada" role="status" hidden></div>
+
+<noscript>Ative o JavaScript para abrir a aplicação.</noscript>
+<script src="./app/config.js"></script>
+<script src="./app/motor.js"></script>
+<script src="./app/dados.js"></script>
+<script src="./app/repositorio.js"></script>
+<script src="./app/comum.js"></script>
+<script src="./app/compras.js"></script>
+<script src="./app/armazem.js"></script>
+<script src="./app/pedido.js"></script>
+<script src="./app/painel.js"></script>
+</body>
+</html>

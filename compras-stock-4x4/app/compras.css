@@ -1,0 +1,99 @@
+/* Complementos aos ecrãs Compras e Gerência do protótipo v4. */
+#v-compras, #v-gerencia, .cs-form {
+  overflow-wrap:anywhere; min-width:0;
+}
+#v-compras .estado, #v-compras .marca, #v-gerencia .estado, #v-gerencia .marca, .cs-form .estado, .cs-form .marca {
+  white-space:normal;
+}
+#v-compras .bt, #v-compras input, #v-compras select, #v-gerencia .bt, #v-gerencia input, #v-gerencia select, .cs-form .bt, .cs-form input, .cs-form select {
+  max-width:100%; min-width:0;
+}
+#v-compras .bt, #v-gerencia .bt, .cs-form .bt {padding-top:6px;padding-bottom:6px;line-height:1.2}
+#v-compras .bt, #v-compras .campo, #v-gerencia .bt, #v-gerencia .campo, .cs-form .bt, .cs-form .campo {overflow-wrap:normal}
+#v-compras .acomp, #v-compras .bloco, #v-compras .fila, #v-compras .item, #v-gerencia .acomp, #v-gerencia .bloco, #v-gerencia .fila, #v-gerencia .item {scroll-margin-top:74px}
+#v-compras .estado, #v-gerencia .estado {line-height:1.35}
+#v-compras .fila+.fila, #v-gerencia .fila+.fila {margin-top:12px}
+#v-compras .item.sel, #v-gerencia .item.sel {box-shadow:inset 4px 0 var(--verde);padding-left:12px;padding-right:12px}
+#v-compras .cs-numeros, #v-gerencia .cs-numeros {font-variant-numeric:tabular-nums}
+#v-compras .cs-linha, #v-gerencia .cs-linha {display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+#v-compras .cs-linha h3, #v-gerencia .cs-linha h3 {margin-bottom:0}
+#v-compras .cs-linha select, #v-gerencia .cs-linha select {width:auto;min-height:44px}
+#v-compras .acomp>.det, #v-gerencia .acomp>.det {color:var(--cinza);font-size:.95rem;margin-top:4px}
+#v-compras .cs-resumo, #v-gerencia .cs-resumo {border-bottom:1px solid var(--linha)}
+#v-compras .cs-resumo>summary, #v-gerencia .cs-resumo>summary {display:list-item;cursor:pointer;min-height:48px;padding-top:12px;padding-bottom:12px;font-weight:600}
+#v-compras .cs-resumo>summary::marker, #v-gerencia .cs-resumo>summary::marker {color:var(--verde-t)}
+#v-compras .cs-resumo[open], #v-gerencia .cs-resumo[open] {padding-bottom:14px}
+#v-compras .cs-resumo[open]>summary, #v-gerencia .cs-resumo[open]>summary {border-bottom:1px solid var(--linha-f);margin-bottom:8px}
+#v-compras .cs-resumo small, #v-gerencia .cs-resumo small, .cs-tabela small {
+  display:block;color:var(--cinza);font-size:.87rem;font-weight:400;
+}
+#v-compras .cs-forn {cursor:pointer;grid-template-columns:24px minmax(0,1fr) auto;gap:10px}
+#v-compras .cs-forn:has(input:checked) {background:var(--fundo)}
+#v-compras .cs-forn input {height:22px;width:22px;accent-color:var(--verde-t);margin:0}
+#v-compras .cs-forn {padding-left:6px;padding-right:6px}
+#v-compras .cs-erro, .cs-form .cs-erro {font-weight:600;color:var(--erro);margin-bottom:10px}
+#v-compras .cs-foto {display:block;max-height:300px;max-width:100%;margin-top:8px;margin-bottom:8px}
+#v-compras .cs-ligacao {display:block;overflow-wrap:anywhere;white-space:pre-wrap}
+.cs-tabela th,.cs-tabela td {padding-left:7px;padding-right:7px;line-height:1.3}
+.cs-tabela td.n,.cs-tabela th.n {white-space:normal}
+.cs-tabela td:first-child {width:33%}
+.cs-tabela .bt {margin-top:8px}
+.cs-tabela .marca {font-size:max(12px,.8rem);line-height:1.15}
+.cs-form {margin-top:14px}
+.cs-form legend {font-weight:600}
+.cs-form>.botoes {margin-top:6px}
+.cs-form em {font-style:normal;color:var(--cinza)}
+.cs-form p {margin-bottom:12px}
+.cs-form .cs-num {font-variant-numeric:tabular-nums}
+.cs-form label:has(input[type=checkbox]) {display:flex;align-items:center;gap:10px;min-height:44px}
+.cs-form input[type=checkbox] {width:22px;height:22px;accent-color:var(--verde-t)}
+@media(max-width:1099.98px) {
+  #v-compras .cs-topo-ficha {display:flex;justify-content:flex-end;margin-bottom:10px}
+}
+@media(min-width:1100px) {
+  #v-compras .cs-topo-ficha {display:none}
+}
+@media(max-width:719.98px) {
+  #v-compras .acomp,   #v-compras .bloco,   #v-compras .fila,   #v-compras .item,   #v-gerencia .acomp,   #v-gerencia .bloco,   #v-gerencia .fila,   #v-gerencia .item {scroll-margin-top:12px}
+  #cs-fila>.fila>.item {grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  #v-compras .cs-linha {display:grid;grid-template-columns:minmax(0,1fr)}
+  #v-compras .cs-linha select {width:100%}
+  #v-gerencia .acomp .botoes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #v-gerencia .acomp .botoes .bt {padding:8px}
+  #v-compras .regra,   #v-gerencia .regra {grid-template-columns:minmax(0,1fr)}
+  #v-compras .regra .bt,   #v-gerencia .regra .bt {justify-self:start}
+  #v-compras input,   #v-compras select,   #v-compras textarea,   #v-gerencia input,   #v-gerencia select,   #v-gerencia textarea,   .cs-form input,   .cs-form select,   .cs-form textarea {font-size:16px}
+  #v-compras .cs-tabela td:first-child {padding-bottom:8px}
+  #v-compras .kv,   #v-gerencia .kv,   .cs-form .kv {grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:6px 12px}
+  table.ficha.cs-tabela tr.melhor {padding-left:8px;padding-right:8px}
+  table.ficha.cs-tabela td:first-child {width:100%}
+  table.ficha.cs-tabela td small {display:inline}
+  table.ficha.cs-tabela td small::before {content:" · "}
+  table.ficha.cs-tabela td b+small {display:block}
+  table.ficha.cs-tabela td b+small::before {content:none}
+  .cs-tabela .bt {margin-top:6px}
+  .cs-form .linha2 {grid-template-columns:minmax(0,1fr);gap:0}
+  .cs-form .botoes .bt {flex:1 1 100%}
+}
+
+#v-compras .cs-form, #v-compras [data-cs=comparar] {scroll-margin-top:74px}
+.cs-botoes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+#v-compras .alerta {display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center}
+#v-compras .cs-escolha {display:flex;flex-flow:row wrap}
+#v-compras .cs-escolha .bt {margin-right:6px}
+#v-gerencia .cs-tabela td:first-child {width:34%}
+#v-compras .cs-tabela th, #v-gerencia .cs-tabela th {font-size:max(.84rem,12px)}
+#v-gerencia .cs-resumo .porque {margin-top:0}
+#v-gerencia .cs-resumo .espaco {margin-top:8px}
+@media (max-width:719.98px) {
+  #v-gerencia .cs-tabela td:first-child {width:100%}
+  #v-compras .cs-form, #v-compras [data-cs=comparar] {scroll-margin-top:16px}
+}
+
+.cs-documento {margin-top:14px}
+#v-compras .alerta .bt {padding-left:12px;padding-right:12px}
+@media (max-width:719px) {
+  #v-compras .alerta {font-size:14px;gap:8px;grid-template-columns:18px minmax(0,1fr) auto;padding:10px}
+  #v-compras .alerta svg {width:18px}
+  #v-compras .alerta .bt {padding:6px;max-width:90px;font-size:14px}
+}

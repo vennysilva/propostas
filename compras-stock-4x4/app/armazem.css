@@ -1,0 +1,62 @@
+/* Proporções do painel v4. A receção fica sempre antes do inventário no telemóvel. */
+#v-armazem,.arm-dialogo{overflow-wrap:anywhere}
+.arm-coluna{min-width:0}
+#v-armazem .arm-baixo{margin-top:30px}
+#v-armazem .bloco{scroll-margin-top:68px}
+#v-armazem .bloco:focus{outline:none}
+#v-armazem .bt,.arm-dialogo .bt{min-height:54px;padding:8px 17px;line-height:1.15;touch-action:manipulation}
+#v-armazem .acoes .bt,.arm-dialogo .item .bt{max-width:180px;min-width:116px}
+#v-armazem .estado{white-space:normal;line-height:1.25}
+#v-armazem .det+.estado{margin-top:4px}
+.arm-ficha{display:block;color:var(--texto);background:none;border:0;text-align:left;padding:4px 0;min-height:44px;max-width:100%;font-weight:600;line-height:1.25;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--linha-f);overflow-wrap:anywhere}
+.arm-ficha:hover,.arm-ficha:focus-visible{color:var(--verde-t);text-decoration-color:currentColor}
+#arm-tabela th,#arm-tabela td{padding-left:6px;padding-right:6px;vertical-align:middle}
+#arm-tabela td:first-child{width:46%}
+#arm-tabela td.n{white-space:normal}
+.arm-atalhos{display:none}
+.arm-filtros{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(170px,1fr);gap:10px}
+.arm-dialogo .campo>span,.arm-rotulo{font:600 .94rem/1.2 var(--corpo);display:block;margin-bottom:5px}
+.arm-dialogo input,.arm-dialogo select,#arm-stock input,#arm-stock select{max-width:100%;min-height:50px;font-size:max(16px,1rem)}
+.arm-dialogo input[aria-invalid],.arm-dialogo select[aria-invalid]{border:2px solid var(--erro)}
+.arm-dialogo .linha2 .campo{margin-bottom:0}
+.arm-dialogo .erro-campo{font-size:1rem}
+.arm-dialogo .erro-campo:not(:empty){border-left:4px solid var(--erro);padding:6px 10px;margin-top:12px}
+.arm-ref{color:var(--cinza);font-size:.95rem;margin:3px 0 12px}
+.arm-resumo{margin-bottom:14px}
+.arm-contador{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;gap:8px}
+.arm-contador .bt{font:600 1.65rem/1 var(--corpo)}
+.arm-contador input[type=text]{text-align:center;font:600 1.25rem/1.2 var(--corpo);font-variant-numeric:tabular-nums}
+.arm-ler{position:relative;margin:0 0 8px;overflow:hidden}
+.arm-ler input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.arm-ler:focus-within{outline:3px solid var(--foco);outline-offset:2px}
+.arm-foto{margin-bottom:10px}
+.arm-foto summary{font-weight:600;cursor:pointer;padding:12px 0;min-height:48px}
+.arm-foto img,#arm-imagem img{display:block;max-width:100%;max-height:60vh;object-fit:contain}
+#arm-imagem{color:var(--cinza);font-size:.92rem}
+#arm-imagem img{max-height:130px;margin-bottom:8px}
+@media(max-width:1099.98px){
+  .arm-coluna{display:contents}
+  #v-armazem .arm-baixo{margin-top:10px}
+  #arm-rececao{order:1}
+  #arm-entregas{order:2}
+  #arm-stock{order:3}
+  #arm-saidas{order:4}
+  .arm-atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px;gap:5px}
+  #v-armazem .arm-atalhos .bt{font-size:.95rem;padding:6px 2px}
+}
+@media(max-width:719.98px){
+  #v-armazem .bloco{scroll-margin-top:10px}
+  #v-armazem .acoes .bt,.arm-dialogo .item .bt,.arm-dialogo .botoes .bt{width:100%;max-width:none}
+  #v-armazem .item{gap:12px}
+  #arm-tabela td:first-child{width:100%}
+  #arm-tabela td{padding-left:0;padding-right:0}
+  .arm-ficha{min-height:46px}
+  .arm-dialogo .linha2 select{padding:8px 4px}
+  .arm-dialogo .arm-ler{width:100%;text-align:center}
+}
+@media(max-width:370px){.arm-dialogo .linha2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){
+  .arm-filtros{grid-template-columns:minmax(0,1fr);gap:0}
+}
+.arm-dialogo #bt-falar[aria-pressed=true]{background:var(--laranja);border-color:var(--laranja)}
+.arm-dialogo #arm-ditado{margin-top:8px}
