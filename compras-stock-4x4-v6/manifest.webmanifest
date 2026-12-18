@@ -1,0 +1,17 @@
+{
+  "id":"./index.html",
+  "name":"4x4 · Compras e stock",
+  "short_name":"Compras 4x4",
+  "description":"Pedidos de material, compras e armazém da 4x4 Multitrabalhos.",
+  "lang":"pt-PT",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "theme_color":"#0c110e",
+  "background_color":"#ffffff",
+  "icons":[
+    {"src":"app/icone-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"app/icone-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"app/icone-mascara.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
