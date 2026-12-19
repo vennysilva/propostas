@@ -202,7 +202,7 @@ dialog .esq-palco{background:#f4f5f6}
 .ouv__controlos{display:flex;flex-wrap:wrap;align-items:center}
 .ouv__salto.ouv__salto{width:46px;height:46px;border:1px solid var(--linha);border-radius:2px;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-right:10px;transition:border-color .2s}
 .ouv__salto:hover{border-color:var(--prata2)}
-.ouv__salto .ouv__ic{width:26px;height:26px}
+.ouv__salto .ouv__ic{width:34px;height:34px}
 .ouv__vel{display:inline-flex;margin-left:auto;border:1px solid var(--linha);border-radius:2px;overflow:hidden}
 .ouv__vel button{min-height:44px;min-width:52px;padding:0 12px;border-right:1px solid var(--linha);font-size:14px;font-weight:600;color:var(--prata2);font-variant-numeric:tabular-nums}
 .ouv__vel button:last-child{border-right:0}
@@ -690,16 +690,6 @@ dialog .foto img{width:100%;height:100%;object-fit:contain}
 @media(max-width:1000px) and (max-height:620px){
  #formato{scroll-margin-top:80px}
 }
-@media (prefers-reduced-motion:reduce){
- .abertura .ciclo .foto .imagem-vista,.filme__tela .q img,.filme__txt .frase span{transform:none!important}
- .filme__tela .q{animation-name:suave!important;animation-delay:-.36s}
- .filme__tela .q:nth-child(2){animation-delay:2.64s}
- .filme__tela .q:nth-child(3){animation-delay:5.64s}
- .filme__tela .q:nth-child(4){animation-delay:8.64s}
- .filme__tela .q:nth-child(5){animation-delay:11.64s}
- .filme__tela .q:nth-child(6){animation-delay:14.64s}
-}
-@keyframes suave{0%,19%,100%{opacity:0}2%,16.67%{opacity:1}}
 
 #creditos h3{margin:18px 0 6px;font:600 16px/1.35 var(--corpo);color:var(--branco)}
 #creditos p{margin:4px 0 12px;color:#c3c8ce;max-width:100ch;font-size:14px}
@@ -726,7 +716,7 @@ dialog .foto img{width:100%;height:100%;object-fit:contain}
  .comp-nome{letter-spacing:-.03em}
  .vistas{column-gap:5px}
  .vistas .detalhes{gap:7px}
- .vistas .periodo button{min-width:39px}
+ .vistas .periodo button{min-width:44px}
 }
 @media(max-width:600px){
  .marcas .mk{font-size:12px;width:20px;height:20px}
@@ -791,6 +781,10 @@ dialog .foto img{width:100%;height:100%;object-fit:contain}
  dialog #porta-dialogo button{min-height:44px}
  dialog .dlg-acoes button{min-height:44px}
 }
+
+/* alvos de toque de 44 px */
+.nota-estudo a,.planta__nota a,#creditos p a{display:inline-block;padding:13px 0;margin:-13px 0}
+button[data-hora],button[data-comp-luz],button[data-comp-tam],button[data-planta]{min-width:44px}
 </style>
 </head>
 <body>
@@ -854,7 +848,7 @@ dialog .foto img{width:100%;height:100%;object-fit:contain}
         </div>
         <input class="ouv__barra" type="range" min="0" max="1000" step="1" value="0" data-barra aria-label="Posição na narração">
         <div class="ouv__controlos">
-          <button type="button" class="ouv__salto" data-saltar="-10" aria-label="Recuar 10 segundos"><svg class="ouv__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2" font-size="7" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="ouv__salto" data-saltar="10" aria-label="Avançar 10 segundos"><svg class="ouv__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16.2" font-size="7" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button>
+          <button type="button" class="ouv__salto" data-saltar="-10" aria-label="Recuar 10 segundos"><svg class="ouv__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.1" font-size="8.5" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="ouv__salto" data-saltar="10" aria-label="Avançar 10 segundos"><svg class="ouv__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16.1" font-size="8.5" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button>
           <div class="ouv__vel" role="group" aria-label="Velocidade"><button type="button" data-vel="1" aria-pressed="true">1×</button><button type="button" data-vel="1.25" aria-pressed="false">1,25×</button><button type="button" data-vel="1.5" aria-pressed="false">1,5×</button><button type="button" data-vel="2" aria-pressed="false">2×</button></div>
         </div>
         <div class="ouv__caps" role="group" aria-label="Capítulos"><button type="button" class="ouv__chip" data-cap-t="6.3">O módulo</button><button type="button" class="ouv__chip" data-cap-t="25.7">A viatura</button><button type="button" class="ouv__chip" data-cap-t="42.4">Os locais</button><button type="button" class="ouv__chip" data-cap-t="57.3">Próximos passos</button></div>
@@ -1169,10 +1163,10 @@ dialog .foto img{width:100%;height:100%;object-fit:contain}
       <div class="medidas">
         <div><b>6 ou 13 m</b><span>comprimento</span></div>
         <div><b>3 m</b><span>largura exterior</span></div>
-        <div><b>Altura</b><span>a confirmar pela 4x4</span></div>
+        <div><b>Altura</b><span>≈ 3 m, medida de referência</span></div>
       </div>
       <ul class="linhas">
-        <li><h3>Tamanhos</h3><p>A versão de 6 m recebe uma viatura. Na de 13 m, a possibilidade de incluir uma zona de receção será confirmada no levantamento. A configuração em pátio utiliza dois módulos.</p></li>
+        <li><h3>Tamanhos</h3><p>A versão de 6 m recebe uma viatura. Na de 13 m, a possibilidade de incluir uma zona de receção será confirmada no levantamento. A configuração em pátio utiliza dois módulos.</p><p>13 m a pedido da 4x4; o comprimento final confirma-se no levantamento.</p></li>
         <li><h3>Porta</h3><p>Nos módulos de 6 e 13 m, propomos duas folhas que abrem para fora porque libertam todo o vão para a viatura, sem ocupar o interior nem exigir uma calha no piso.</p></li>
         <li><h3>Forma</h3><p>Painéis lisos, contorno e topos arredondados. O rodapé acompanha a cor do módulo.</p></li>
         <li><h3>Vidro</h3><p>A porta envidraçada fecha todo o vão, da soleira à travessa superior. Em «Vidro integral» e «Maioritariamente vidro», acompanha o vidro das fachadas. Ambos têm cobertura em vidro.</p></li>
@@ -1230,7 +1224,7 @@ dialog .foto img{width:100%;height:100%;object-fit:contain}
       <h3>Fotografias de referência</h3>
       <p>Estas fotografias mostram os automóveis que serviram de referência para o estudo original. Os créditos e as licenças abaixo aplicam-se às fotografias e às respetivas adaptações.</p>
       <ul id="lista-creditos"></ul>
-      <p>As adaptações mantêm a licença de cada fotografia original. No filme e nas vistas da configuração original, o Classe E serviu de referência para a Montra, as cores, a Pala e estrado e a Viatura à frente. O Mercedes-AMG GT serviu de referência para o Lançamento, o Grafismo em vinil e a Viatura ao lado, o GLC para o Ecrã e o Classe G para o Pátio.</p>
+      <p>As adaptações mantêm a licença de cada fotografia original. No filme e nas vistas da configuração original, o Classe E serviu de referência para a Montra, as cores, a Pala e estrado e a Viatura à frente. O Mercedes-AMG GT serviu de referência para o Lançamento, o Grafismo em vinil e a Viatura ao lado, o GLC para o Ecrã e o Classe G para o Pátio. Os restantes formatos usam outros modelos da marca como apresentação.</p>
     </details>
   </div>
 </footer>
