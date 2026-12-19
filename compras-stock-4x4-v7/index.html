@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4x4 · Compras e stock · v7</title>
+<meta name="description" content="Painel interno de compras e stock da 4x4 Multitrabalhos. Ensaio com dados fictícios.">
+<meta name="theme-color" content="#0a0d0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./app/icone-192.png">
+<link rel="apple-touch-icon" href="./app/icone-180.png">
+<link rel="stylesheet" href="./app/fontes.css">
+<link rel="stylesheet" href="./app/estilo.css">
+</head>
+<body>
+<aside class="lateral">
+  <a class="marca-topo" href="#" data-ui="ir" data-dest="testar" aria-label="4x4 Multitrabalhos · Como testar">
+    <img src="./app/marca.png" alt="4x4 Multitrabalhos">
+    <span>Compras e stock</span>
+  </a>
+  <button class="bt escuro so-movel" data-ui="ir" data-dest="testar" id="bt-testar" type="button">Como testar</button>
+  <button class="texto ouvir" data-ui="ouvir" type="button">Ouvir</button>
+  <nav class="abas" role="tablist" aria-label="Perfis do painel">
+    <button role="tab" class="aba-testar" data-aba="testar" aria-selected="true"><span class="lg">Como testar</span><span class="ct">Testar</span></button>
+    <button role="tab" data-aba="pedir" aria-selected="false"><span class="lg">Quem pede</span><span class="ct">Pedir</span><i data-conta="pedir"></i></button>
+    <button role="tab" data-aba="compras" aria-selected="false"><span class="lg">Compras</span><span class="ct">Compras</span><i data-conta="compras"></i></button>
+    <button role="tab" data-aba="gerencia" aria-selected="false"><span class="lg">Gerência</span><span class="ct">Gerência</span><i data-conta="gerencia"></i></button>
+    <button role="tab" data-aba="armazem" aria-selected="false"><span class="lg">Armazém</span><span class="ct">Armazém</span><i data-conta="armazem"></i></button>
+    <button role="tab" data-aba="obra" aria-selected="false"><span class="lg">Gestão de obra</span><span class="ct">Obra</span></button>
+    <button role="tab" data-aba="relatorio" aria-selected="false"><span class="lg">Estatística</span><span class="ct"><span class="largo">Estatística</span><span class="curto">Estat.</span></span></button>
+  </nav>
+  <details class="lateral-fim">
+    <summary>Ensaio · dados fictícios</summary>
+    <p class="ensaio">Guardados neste aparelho. Nada é enviado.</p>
+    <button class="bt escuro" data-ui="instalar">Instalar no telemóvel</button>
+    <button class="bt escuro" data-ui="actualizar">Atualizar</button>
+    <button class="bt escuro" data-ui="repor">Repor o ensaio</button>
+    <p class="versao">4x4 Multitrabalhos · v7.1</p>
+  </details>
+</aside>
+
+<div class="principal">
+  <header class="topo-barra">
+    <div class="busca">
+      <label for="busca">Procurar material, obra ou pedido</label>
+      <input id="busca" type="text" autocomplete="off" placeholder="Procurar: P26003, pladur, PI-0004">
+      <div class="busca-res" id="busca-res" hidden></div>
+    </div>
+    <div class="barra-quem" id="modo"></div>
+    <button class="sino" id="sino" type="button" aria-label="Abrir os avisos"><span>Avisos</span><i id="sino-n">0</i></button>
+  </header>
+  <div id="ligacao" role="status" hidden></div>
+  <div id="guia" role="status" hidden></div>
+  <div id="fita" hidden></div>
+
+  <main>
+    <section class="vista" id="v-testar"></section>
+    <section class="vista" id="v-pedir" hidden></section>
+    <section class="vista" id="v-compras" hidden></section>
+    <section class="vista" id="v-gerencia" hidden></section>
+    <section class="vista" id="v-armazem" hidden></section>
+    <section class="vista" id="v-obra" hidden></section>
+    <section class="vista" id="v-relatorio" hidden></section>
+  </main>
+  <footer class="so-movel">
+    <details class="mais"><summary>Ensaio · dados fictícios</summary>
+    <p>Guardados neste aparelho. Nada é enviado. 4x4 Multitrabalhos · v7.1</p>
+    <div class="botoes"><button class="bt fino" data-ui="instalar">Instalar no telemóvel</button>
+    <button class="bt fino" data-ui="actualizar">Atualizar</button>
+    <button class="bt fino" data-ui="repor">Repor o ensaio</button></div></details>
+  </footer>
+</div>
+
+<aside class="gaveta" id="gaveta" hidden aria-label="Avisos">
+  <header><h3>Avisos</h3><button class="bt fino" id="gaveta-fechar" type="button">Fechar</button></header>
+  <div class="corpo" id="gaveta-corpo"></div>
+</aside>
+<div class="veu" id="veu" hidden><div class="dialogo" id="dialogo" role="dialog" aria-modal="true"></div></div>
+<div class="torrada" id="torrada" role="status" hidden></div>
+
+<noscript>Ative o JavaScript para abrir a aplicação.</noscript>
+<script src="./app/config.js"></script>
+<script src="./app/motor.js"></script>
+<script src="./app/dados.js"></script>
+<script src="./app/repositorio.js"></script>
+<script src="./app/comum.js"></script>
+<script src="./app/compras.js"></script>
+<script src="./app/armazem.js"></script>
+<script src="./app/pedido.js"></script>
+<script src="./app/testar.js"></script>
+<script src="./app/painel.js"></script>
+</body>
+</html>
