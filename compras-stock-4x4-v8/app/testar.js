@@ -283,7 +283,7 @@ function exemplo() {
   const data = new Date(UI.hoje+'T12:00:00Z');
   for (let d=3;d>0;) {
     data.setUTCDate(data.getUTCDate()+1);
-    if (data.getUTCDay()%6) d--;
+    if (data.getUTCDay()%6 && !Motor.feriado(data.toISOString())) d--;
   }
   const prazo = data.toISOString().slice(0,10).split('-').reverse().join('/');
   UI.preencherFrase('4 rodízios com travão para a obra P26003 até '+prazo);

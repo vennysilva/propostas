@@ -72,6 +72,7 @@ function avisar(msg,erro=false){
   clearTimeout(tempo);tempo=setTimeout(()=>el.hidden=true,erro?10000:4500);
 }
 function fechar(){
+  setTimeout(()=>window.UI?.guia?.(),0);
   $('#veu').hidden=true;$('#dialogo').innerHTML='';document.body.classList.remove('modal');
   if(anterior?.isConnected)anterior.focus({preventScroll:true});
   try{window.speechSynthesis?.cancel();}catch{}

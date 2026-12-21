@@ -90,10 +90,16 @@ const pt = d => typeof d === 'string' && d.length === 10 ? d.split('-').reverse(
 function diaDe(v) {
   return typeof v === 'string' && v.length === 10 ? data(v) : hoje(v);
 }
+const FERIADOS_PT=new Set(['01-01','04-25','05-01','06-10','08-15','10-05','11-01','12-01','12-08','12-25','2026-04-03','2026-04-05','2026-06-04','2027-03-26','2027-03-28','2027-05-27']);
+const feriadoPT=iso=>FERIADOS_PT.has(iso.slice(5,10))||FERIADOS_PT.has(iso.slice(0,10));
+// Dias úteis: sem sábados, domingos e feriados nacionais.
 function diasUteis(de, ate) {
-  const d = new Date(de), n = Math.max(0, (Date.parse(ate) - d.getTime()) / 86400000);
-  let u = Math.floor(n / 7) * 5;
-  for (let i=1; i<=n%7; i++) if ((d.getUTCDay()+i)%7%6) u++;
+  const d = new Date(de), n = Math.max(0, Math.floor((Date.parse(ate) - d.getTime()) / 86400000));
+  let u = 0;
+  for (let i=1; i<=n; i++) {
+    const x = new Date(d.getTime() + i*86400000);
+    if (x.getUTCDay()%6 && !feriadoPT(x.toISOString())) u++;
+  }
   return u;
 }
 const perfis = ['pedir', 'compras', 'gerencia', 'armazem'];
@@ -626,7 +632,7 @@ function lembrete(s,p,dia,quando,origem) {
   s.eventos.push({tipo:'lembrete',ref:p.ref,perfil:'sistema',atorId:'sistema',autor:'Sistema',
     quando,origem,texto:'Lembrete de atraso preparado. Sem envio externo.'});
 }
-const Motor=Object.freeze({aplicar,fases,transicoes,disponivel,comparar,exige,hoje,estatistica,limite:LIMITE_CENT/100});
+const Motor=Object.freeze({aplicar,fases,transicoes,disponivel,comparar,exige,hoje,estatistica,feriado:feriadoPT,limite:LIMITE_CENT/100});
 globalThis.Motor=Motor;
 if(typeof module!=='undefined' && module.exports) module.exports=Motor;
 })();

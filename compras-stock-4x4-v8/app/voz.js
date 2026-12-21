@@ -152,7 +152,7 @@
           termos.every(t => palavras.includes(t) || (t.endsWith('s') && palavras.includes(t.slice(0,-1))));
       });
       // Um só artigo com preço conhecido: dizer o valor. Vários ou sem preço: explicar onde se vê.
-      if (preco && encontrados.length === 1 && typeof encontrados[0].preco === 'number') {
+      if (preco && ['compras','gerencia'].includes(UI.aba) && encontrados.length === 1 && typeof encontrados[0].preco === 'number') {
         artigoDoPreco = encontrados[0];
         return 'precoArtigo';
       }

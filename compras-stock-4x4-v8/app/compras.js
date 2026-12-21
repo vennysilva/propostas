@@ -26,7 +26,7 @@
     if (!Number.isInteger(restantes) || restantes < 0 || restantes > 3650) return '';
     while (restantes > 0) {
       data.setUTCDate(data.getUTCDate() + 1);
-      if (data.getUTCDay() % 6) restantes--;
+      if (data.getUTCDay() % 6 && !Motor.feriado(data.toISOString())) restantes--;
     }
     return data.toISOString().slice(0, 10);
   };

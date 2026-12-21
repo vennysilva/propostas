@@ -92,7 +92,7 @@ function inicial(agora,exemplos=true){
   preparar(); nota('902',dia(0)); executar('armazem','chegou');
   executar('armazem','conferir',{qtd:1,estado:'danificado',motivo:'Embalagem danificada na descarga.',caracteristicas:true,precoOk:null});
   // 100,00 € exatos com IVA: já precisa da autorização da Gerência.
-  pedir('TR-40',30,'P26001'); preparar(['F1','F2','F5'],'Chega dois dias antes da montagem e é o mais barato.');
+  pedir('TR-40',30,'P26001'); preparar(['F1','F2','F5'],'Chega antes da montagem e é o mais barato.');
   pedir('CH-S3',10,'P26001'); preparar();
   pedir('GC-13',18,'P26002');
   pedir('DC-125',5,'P26003','obra');
