@@ -83,6 +83,7 @@ function dialogo(html){
   const el=$('#dialogo h3, #dialogo h2')||$('#dialogo');
   $('#dialogo').setAttribute('aria-label',el.id==='dialogo'?'Dados do pedido':el.textContent.trim());
   el.tabIndex=-1;el.focus({preventScroll:true});
+  setTimeout(()=>window.UI?.guia?.(),0);
 }
 document.addEventListener('keydown',e=>{
   if($('#veu').hidden)return;

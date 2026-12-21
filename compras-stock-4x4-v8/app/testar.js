@@ -146,7 +146,7 @@ function passo(p) {
       [7,'compras','Confirme o contacto em «Atualizar o seguimento».'];
     case 'chegou': return [9,'armazem',p.artigoId === 'RR-1500' ?
       (document.querySelector('#arm-imagem img') ? 'Confira a quantidade e o estado e carregue em «Registar a conferência».' :
-        'Abra «Conferir» e escolha «Usar fotografia de exemplo».') :
+        (document.querySelector('#arm-exemplo-foto') ? 'Escolha «Usar fotografia de exemplo».' : 'Abra «Conferir» e escolha «Usar fotografia de exemplo».')) :
       'Abra «Conferir» e confirme a quantidade e o estado do material.'];
     case 'conferido': return [9,'armazem','Abra «Validar e dar entrada» e confirme a prateleira.'];
     case 'diferenca': return [9,'compras','Registe a solução acordada com o fornecedor. A entrega fica fora do stock.'];

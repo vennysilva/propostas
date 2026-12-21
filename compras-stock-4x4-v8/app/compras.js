@@ -382,7 +382,7 @@
 
   const linhaPedido = p => UI.linhaP(p, p.urgencia >= 3 ?
     '<strong class="cs-prioridade">' + esc(prioridade(p)) + '</strong> · ' + dia(p.prazo).slice(0,5) :
-    'para ' + dia(p.prazo).slice(0,5));
+    'para ' + dia(p.prazo));
   function centralGest(pedidos) {
     const notas = pedidos.filter(p => p.ne);
     const lista = notas.map(p => `<div class="item"><div>
