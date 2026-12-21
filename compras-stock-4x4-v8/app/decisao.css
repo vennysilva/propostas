@@ -1,0 +1,135 @@
+/* A mesma consulta acompanha a decisão das Compras e da Gerência. */
+#painel-compra .acao, #ficha-gerencia {container-type:inline-size}
+#painel-compra .acao>.decidir {margin-bottom:16px}
+#painel-compra .acao>.decidir>.bt, .cs-decisao .decidir>.bt {justify-self:start}
+.cs-prioridade, #v-compras .lista .grupo:has(.cs-prioridade)>h3 {color:var(--erro)}
+.cs-prioridade {font-weight:600}
+#v-compras .lista .grupo:has(.cs-prioridade)>h3 {border-color:var(--erro)}
+.cs-artigo {display:grid;align-items:center;grid-template-columns:clamp(100px,20%,240px) 1fr;gap:12px 20px;margin-block:14px}
+.cs-artigo svg {width:100%;height:auto}
+.cs-artigo h4 {font-size:1.15rem;margin-bottom:8px}
+.cs-artigo p {display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:.95rem;padding:6px 0;border-top:1px solid var(--linha)}
+.cs-artigo p b {font-weight:600}
+.cs-artigo p span {color:var(--cinza)}
+.cs-forn.item {grid-template-columns:44px minmax(0,1fr);padding:7px;gap:4px}
+.cs-forn input.cs-fornecedor {display:block;width:44px;height:44px;margin:0;appearance:none;position:relative;cursor:pointer;background:transparent;border:0}
+.cs-forn input.cs-fornecedor:before {content:"";position:absolute;inset:10px;border:2px solid #536a4c;background:white}
+.cs-forn input.cs-fornecedor:checked:before {background:var(--verde-t);border-color:var(--verde-t)}
+.cs-forn input.cs-fornecedor:checked:after {content:"";position:absolute;left:18px;top:13px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#conta-forn {font-variant-numeric:tabular-nums}
+#conta-forn:has(+.decidir :disabled) {color:var(--erro)}
+#conta-forn+.decidir :disabled {background:var(--chao);color:var(--cinza);opacity:1;border:1px solid var(--linha-f)}
+.cs-comparar>* {min-width:0}
+.cs-comparar>.cs-form {margin-block:12px 10px}
+.cs-comparar .porque.cs-proposta {
+  background:var(--carvao);color:#fff;border:0;border-left:5px solid var(--verde);margin:0 0 8px;padding:12px 16px;
+  display:flex;flex-flow:row wrap;gap:4px 18px;align-items:baseline;justify-content:space-between;
+}
+.cs-proposta b {font:700 1.24rem/1.1 var(--tit);color:var(--verde)}
+.cs-proposta strong {font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums}
+.cs-proposta span {font-size:.92rem;line-height:1.32;color:#e3e9e4;flex-basis:100%}
+.cs-comparar p.cs-criterio {font-size:.92rem;margin:0 0 10px;color:var(--cinza)}
+.cs-comparar .campo,.cs-comparar .botoes {margin:0}
+.cs-comparar .botoes {margin-top:10px}
+.cs-comparar .cs-erro {margin-top:10px}
+.cs-quadro {margin-top:8px}
+.cs-quadro .tab-wrap {overflow:visible}
+.cs-tabela th, .cs-tabela td {font-variant-numeric:tabular-nums}
+.cs-tabela td b {font-weight:600}
+.cs-tabela.curta td:first-child b {white-space:nowrap}
+.cs-tabela td.totais small {font-size:.86rem}
+.cs-tabela .marca.m-nao {display:inline;background:transparent;color:var(--erro);outline:none;padding:0;line-height:1.15;margin:0;font-size:.9rem}
+.cs-tabela .marca.m-melhor {background:transparent;color:#345a12;font-size:.92rem;font-weight:600;padding:0}
+.cs-tabela .cs-escolha button.bt {font-size:.9rem;padding-inline:12px}
+.cs-tabela tr.melhor td {background:#e8f4dc}
+.cs-tabela tr.melhor td:first-child {box-shadow:inset 4px 0 0 var(--verde-t)}
+.cs-tabela.curta th, .cs-tabela.curta td {min-width:0;padding:7px 8px;line-height:1.26}
+.cs-tabela.curta th:first-child, .cs-tabela.curta td:first-child {min-width:0}
+.cs-tabela.curta td[data-r="Até à 4x4"] {white-space:nowrap}
+.cs-tabela.curta th:last-child {text-align:right}
+.cs-tabela tr:last-child td {border-bottom:0}
+.cs-condicoes {display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin:12px 0 8px}
+.cs-condicoes b {font:700 clamp(24px,2.1vw,41px)/1.08 var(--tit);font-variant-numeric:tabular-nums}
+.cs-condicoes span {font-size:1rem;font-weight:600}
+.cs-decisao h3 {text-wrap:balance}
+.cs-decisao h3 span {white-space:nowrap}
+.cs-motivo {line-height:1.28;margin-bottom:6px}
+.cs-justificacao {color:var(--cinza);line-height:1.35}
+.cs-decisao .decidir {max-width:none;gap:16px}
+.cs-decisao .decidir .botoes {flex-wrap:wrap;gap:8px}
+.cs-decisao .botoes>.bt {font-size:.93rem;padding:8px 14px;min-height:44px}
+.cs-contacto {color:var(--verde-t);font-weight:600;margin-block:10px 14px}
+.cs-documento select,.cs-documento input {font-variant-numeric:tabular-nums}
+.cs-previsao summary {font-size:.94rem}
+.cs-previsao+.dica {margin:0}
+#v-gerencia .valor {color:var(--texto);font-weight:700;font-variant-numeric:tabular-nums}
+#v-gerencia .lista .regra {display:flex;flex-flow:row wrap}
+/* Duas colunas quando a ficha, por si só, tem espaço para o quadro e o formulário. */
+@container(min-width:1040px){
+  .cs-comparar {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:clamp(22px,2vw,48px);align-items:start}
+  .cs-comparar .cs-form {grid-column:2;grid-row:1;margin-top:8px}
+  .cs-comparar .cs-quadro {grid-column:1;grid-row:1}
+  .cs-comparar .botoes .bt {width:100%}
+  .cs-comparar .cs-proposta strong {font:700 1.35rem/1.1 var(--tit)}
+  .cs-comparar .porque.cs-proposta {gap:10px;padding:18px}
+  .cs-comparar p.cs-criterio {margin-block:14px}
+  .cs-comparar .botoes {margin-top:18px}
+  .cs-decisao .decidir {display:flex;align-items:center;flex-wrap:wrap;gap:24px}
+}
+@container(min-width:605px) and (max-width:1039px){
+  .cs-comparar>.cs-form {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end}
+  .cs-comparar>.cs-form>:is(.cs-proposta,.cs-criterio,.cs-erro){grid-column:1/-1}
+  .cs-comparar>.cs-form>.campo {grid-column:1}
+  .cs-comparar>.cs-form>.cs-erro {grid-row:4}
+  .cs-comparar>.cs-form>.botoes {margin-top:0;grid-column:2}
+  .cs-comparar>.cs-form .bt.grande {min-height:50px;padding:6px 16px;font-size:1.33rem}
+}
+@container(max-width:605px){
+  .cs-artigo {grid-template-columns:minmax(0,1fr)}
+  .cs-artigo svg {width:108px}
+  .cs-documento {grid-template-columns:minmax(0,1.2fr) minmax(0,.82fr) minmax(0,1fr)}
+  .cs-documento :is(input,select) {padding-inline:6px 2px}
+  .cs-documento .campo>span {font-size:.88rem}
+  .cs-decisao .decidir {gap:10px}
+  .cs-decisao .botoes>.bt {flex-grow:1;padding-inline:10px}
+  .cs-comparar .porque.cs-proposta {gap:3px;padding:10px 12px}
+  .cs-proposta strong {font-size:.94rem}
+  .cs-proposta span,.cs-comparar p.cs-criterio {font-size:.88rem}
+  .cs-tabela.curta th, .cs-tabela.curta td {padding-inline:4px;font-size:.87rem}
+  .cs-tabela.curta .cs-escolha button.bt {font-size:.87rem;padding-inline:7px}
+  .cs-tabela.curta td.totais small {font-size:.8rem}
+  table.cs-tabela:not(.curta) thead {display:none}
+  table.cs-tabela:not(.curta),table.cs-tabela:not(.curta) :is(tbody,tr,td) {display:block;width:100%;min-width:0}
+  table.cs-tabela:not(.curta) tr {padding:12px 8px;border-bottom:1px solid var(--linha-f)}
+  table.cs-tabela:not(.curta) td {border:0;padding:3px 0}
+  table.cs-tabela:not(.curta) td[data-r]:before {content:attr(data-r) " · ";color:var(--cinza)}
+  table.cs-tabela:not(.curta) tr.melhor td {box-shadow:none;background:transparent}
+  table.cs-tabela:not(.curta) tr.melhor {background:#e8f4dc;box-shadow:inset 4px 0 var(--verde-t);padding-left:12px}
+}
+@media (max-width:1180px){
+  table.cs-tabela.curta tr {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px;padding:12px 8px;border-bottom:1px solid var(--linha-f);align-items:center}
+  table.cs-tabela.curta tr.melhor {box-shadow:inset 4px 0 var(--verde-t);padding-left:12px;background:#e8f4dc}
+  table.cs-tabela.curta tr.melhor td:first-child {box-shadow:none}
+  table.cs-tabela.curta td {grid-column:1;padding:0}
+  table.cs-tabela.curta td:first-child {font-size:1rem}
+  table.cs-tabela.curta td.totais {white-space:nowrap;font-size:.94rem}
+  table.cs-tabela.curta td[data-r]:before {content:""}
+  table.cs-tabela.curta td[data-r="Até à 4x4"]:before {content:"Até à 4x4 · "}
+  table.cs-tabela.curta td[data-r="Pedido"] {grid-column:1/-1}
+  table.cs-tabela.curta td.cs-escolha {grid-row:1/4;grid-column:2;text-align:right!important}
+}
+@media (max-width:899.98px){
+  .cs-condicoes {display:grid;gap:4px;margin:8px 0}
+  .cs-condicoes span,.cs-justificacao,.cs-motivo {font-size:.94rem}
+  .cs-form[data-cs-form=encomendar], .cs-documento, .cs-form[data-cs-form=encomendar] .botoes {margin-top:8px}
+  .cs-documento .campo {margin-bottom:8px}
+  .cs-previsao summary {padding-block:10px;min-height:44px}
+  .cs-form[data-cs-form=encomendar] .dica {font-size:.88rem;line-height:1.25}
+  #painel-compra .cs-form .bt.grande {min-height:50px;padding:7px 8px;font-size:1.3rem}
+  #painel-compra .acao:has(.cs-form[data-cs-form=encomendar])>p {font-size:.92rem;line-height:1.28}
+  #painel-compra .acao:has(.cs-comparar)>h3 {position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden;white-space:nowrap}
+  .cs-comparar>.cs-form {margin-top:0}
+}
+@media(max-width:365px){
+  .cs-proposta strong {font-size:.87rem}
+}

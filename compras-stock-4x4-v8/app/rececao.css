@@ -1,0 +1,113 @@
+/* Pedido de material */
+#registo-pi,#por-frase{max-width:none}
+#registo-pi{container-type:inline-size}
+#registo-pi input::placeholder,#frase::placeholder,#arm-form input::placeholder,#arm-pesquisa::placeholder{color:#515e54;opacity:1}
+.pi-artigo,.pi-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(10px,1vw,22px)}
+.pi-artigo{grid-template-columns:minmax(0,1fr)}
+.pi-artigo .obra-certa{gap:8px;flex-wrap:wrap;font-size:.95rem}
+.pi-artigo .obra-certa .chapa{font-size:1.04rem;padding:5px 7px}
+.pi-artigo .obra-certa b{font-weight:600}
+.pi-artigo .sugestoes{overscroll-behavior:contain}
+.pi-artigo input#f-obra{font:600 1.17rem/1.26 var(--corpo);min-height:50px;letter-spacing:.015em}
+.pi-artigo input#f-obra::placeholder{font-size:1rem;text-transform:none;font-weight:400}
+.pi-dados .campo,.pi-artigo .campo,#mais-dados .campo{min-width:0}
+.pi-dados select{padding-inline:7px}
+.pi-dados select:disabled{background:var(--chao);color:var(--texto);opacity:1}
+#mais-dados[open] summary{margin-bottom:14px}
+#f-urg:has(option:checked:is([value="3"],[value="4"],[value="5"])){border-bottom-color:var(--ambar);color:var(--ambar);font-weight:600}
+#f-urg option{color:var(--texto);font-weight:400}
+#por-frase{margin-top:16px}
+#registo-pi .botoes{align-items:center}
+#registo-pi .botoes .bt:not(.v){border:1px solid var(--linha-f)}
+#registo-pi .botoes .v{flex:1 1 11rem}
+#f-foto{padding:0;line-height:48px}
+#f-foto::file-selector-button{background:#fff;font:600 .94rem var(--corpo);color:var(--texto);min-height:46px;border:1px solid var(--linha-f);padding-inline:10px;cursor:pointer}
+#v-pedir .lista,#v-armazem .lista{container-type:inline-size}
+@container (min-width:720px){
+  .pi-artigo{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+  .pi-dados{grid-template-columns:.75fr .86fr 1fr 1.18fr}
+  #registo-pi .botoes .v{flex:0 1 auto}
+}
+@container (max-width:480px){
+  .pi-dados input[type=date]{padding-inline:6px;max-width:100%}
+  #registo-pi .botoes .v{min-height:50px;font-size:1.3rem;padding-inline:12px;width:auto}
+  #registo-pi .botoes .bt:not(.v){min-height:50px;padding-inline:10px}
+  #registo-pi .campo{margin-bottom:10px}
+  #registo-pi .pi-dados{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #registo-pi input,#registo-pi select{min-height:46px}
+  #registo-pi .pi-artigo input#f-obra{min-height:46px}
+  .pi-artigo .obra-certa{gap:4px 8px;line-height:1.2;font-size:.88rem}
+  #f-urg{font-size:.92rem}
+}
+@container (max-width:442px){
+  .lista table.ficha thead{display:none}
+  .lista table.ficha,.lista table.ficha tbody,.lista table.ficha td{display:block;width:100%}
+  .lista table.ficha tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--linha-f)}
+  .lista table.ficha td{min-width:0;border:0;text-align:left!important;padding:2px 0;white-space:normal}
+  .lista table.ficha td:first-child{grid-column:1/-1}
+  .lista table.ficha td[data-r]::before{display:block;content:attr(data-r);color:var(--cinza);font-size:.9rem;font-weight:400}
+  .lista [data-pi=artigo]{width:100%}
+  .lista table.ficha .arm-ficha{padding:2px 0}
+}
+/* Receção */
+.arm-urgente{color:var(--ambar)}
+.arm-endereco{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#arm-form .fc-obra,#arm-form .arm-ref,#arm-form .arm-resumo{font-size:.94rem}
+#arm-form .fc-obra{gap:4px 8px;margin:12px 0 6px}
+#arm-form .fc-obra strong{font-size:1.56rem;border-width:3px}
+#arm-form .fc-obra span{font-size:1.18rem}
+#arm-form .arm-resumo{margin-bottom:4px}
+#arm-form .arm-ref{margin:4px 0 10px}
+#arm-form .arm-privacidade{margin-bottom:0}
+#arm-form .nq{display:inline-block;max-width:100%;white-space:normal}
+#arm-form .arm-foto summary{min-height:44px;padding:10px 0}
+#arm-form .arm-foto[open] summary{margin-bottom:6px}
+#arm-form .arm-ver-foto img{width:auto;max-height:clamp(90px,18vh,180px);margin-bottom:12px}
+#arm-form .campo{min-width:0;margin-bottom:10px}
+#arm-form .campo>span{line-height:1.2}
+#arm-form .linha2 select{padding-inline:6px}
+#arm-form .nota{margin:2px 0 12px}
+#arm-form .botoes{margin-top:8px}
+#arm-form .arm-opcoes-foto{display:flex;flex-wrap:wrap;gap:8px}
+#arm-form .arm-opcoes-foto .bt{flex:1 1 170px;padding:4px 10px;margin-bottom:0;text-align:left;min-height:48px}
+#arm-form .arm-opcoes-foto .bt#arm-exemplo-foto{border-color:var(--verde-t);color:var(--verde-t);font-weight:600}
+#arm-form .arm-opcoes-foto .bt#arm-exemplo-foto:hover{background:#f4faed}
+#arm-form .arm-ler input{padding:0;min-height:0}
+#arm-form .arm-opcoes-foto img{width:48px;height:48px;object-fit:contain;flex-shrink:0}
+#arm-imagem:not(:empty){display:flex;align-items:center;gap:14px;margin:10px 0;color:var(--texto)}
+#arm-imagem img{width:82px;height:82px;object-fit:contain;margin:0}
+#arm-imagem button{display:block;font-weight:400}
+#arm-exemplo-loc{margin-bottom:4px}
+#arm-erro:empty{margin:0}
+#arm-form .arm-ler:focus-within{outline:3px solid var(--foco);outline-offset:2px}
+#arm-form [aria-invalid=true]{border-color:var(--erro)}
+@media(max-width:540px){
+  #arm-form .botoes{gap:8px;flex-wrap:wrap}
+  #arm-form .botoes .bt[type=submit]{flex:1 1 145px}
+  #arm-form .botoes .bt[data-arm=fechar]{flex:0 0 auto;padding-inline:10px}
+  #arm-form .arm-opcoes-foto .bt{min-height:44px}
+  #arm-form .arm-opcoes-foto img{height:40px;width:40px}
+  #arm-form input,#arm-form select{min-height:44px}
+  #arm-form .linha2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #arm-form .linha2 select{font-size:.9rem}
+  #arm-form .linha2 .campo{display:flex;flex-direction:column;justify-content:space-between}
+  #arm-form .arm-privacidade{font-size:.86rem}
+}
+@media (min-width:900px) and (max-width:1180px){
+  #por-frase .cx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #por-frase .cx #frase{grid-column:1/-1}
+}
+@media (max-width:500px){
+  .pedir-topo{margin-bottom:4px}
+  .pedir-topo h2{font-size:clamp(25px,7vw,30px)}
+  .pedir-topo .texto{font-size:.92rem}
+  #registo-pi .campo{margin-bottom:8px}
+  #registo-pi .obra-certa{margin-top:5px}
+  #registo-pi .obra-certa .chapa{font-size:.95rem;padding:3px 5px}
+  #registo-pi .obra-certa .pi-cliente{display:none}
+  #registo-pi .botoes{margin-top:7px}
+  #mais-dados>summary{padding-block:10px}
+}
+@container (max-width:480px){
+  #f-urg:has(option[value="5"]:checked){font:600 .94rem var(--tit);padding-inline:3px}
+}

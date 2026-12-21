@@ -1,0 +1,113 @@
+/* A entrada mostra o desenho. O exemplo aberto mostra as propostas para o mesmo artigo. */
+.entrada-marca{padding:clamp(28px,5vh,70px) 5vw;gap:clamp(20px,4vh,58px);justify-content:space-evenly}
+.entrada-marca .logotipo,.entrada-titulo,.desenho-rodizio{margin:0}
+.entrada-titulo h1,.testar .abertura h1{color:#fff}
+.entrada-titulo h1::after{content:'';display:block;width:.81em;height:clamp(3px,.3vw,7px);background:var(--verde);margin-top:.22em}
+.desenho-rodizio img{display:block;width:100%;height:auto;max-height:43vh;object-fit:contain}
+.desenho-rodizio figcaption{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid #6d807e;color:#d4e4e3;font-size:clamp(16px,1.3vw,28px);gap:4px 14px;flex-wrap:wrap}
+.desenho-rodizio strong{font-weight:600;white-space:nowrap;letter-spacing:.025em}
+.testar .abertura{grid-template-columns:1.04fr 1fr;column-gap:clamp(22px,3vw,82px);row-gap:clamp(28px,2.4vw,70px)}
+.testar .abertura h1{font-size:clamp(51px,5.15vw,136px)}
+.amostra-rodizio{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:center;margin:0;gap:clamp(14px,1.6vw,48px)}
+.foto-rodizio{padding:9%;background:#fff;position:relative}
+.foto-rodizio img{display:block;width:100%;height:auto;aspect-ratio:1}
+.amostra-rodizio figcaption p:first-child{color:#d5e5e3;font:500 clamp(15px,1.05vw,24px)/1.25 var(--corpo)}
+.amostra-rodizio figcaption h2{color:#fff;margin-top:.18em;font:600 clamp(24px,2.15vw,50px)/1.06 var(--tit);text-wrap:balance}
+.prazos-rodizio{margin:clamp(12px,1vw,24px) 0}
+.prazos-rodizio div{display:flex;justify-content:space-between;align-items:baseline;position:relative;padding:.12em 0 .28em;gap:4px;border-bottom:3px solid #5b7170}
+.prazos-rodizio div:first-child{margin-bottom:.55em}
+.prazos-rodizio div::after{content:"";position:absolute;bottom:-3px;left:0;right:0;height:3px;background:#d2dfdf}
+.prazos-rodizio div:first-child::after{right:66.6667%;background:var(--verde)}
+.prazos-rodizio dt{color:#f5fbfb;font-size:clamp(16px,1.3vw,29px);font-variant-numeric:tabular-nums}
+.prazos-rodizio dd{margin:0;font:600 clamp(21px,1.7vw,39px)/1.1 var(--tit);font-variant-numeric:tabular-nums}
+.amostra-rodizio .vantagem{color:#dbe8e7;font-size:clamp(15px,1.1vw,25px);line-height:1.35;text-wrap:pretty}
+.amostra-rodizio .vantagem strong{color:#fff;font-weight:600;white-space:nowrap}
+.testar .circuito{display:grid;grid-template-columns:repeat(6,1fr);margin:0;gap:0;isolation:isolate}
+.testar .circuito li{min-width:0;padding:14px 5px 0 0;border:0;animation:none;color:#c5d5d4;font:500 clamp(15px,1.04vw,23px)/1.15 var(--corpo)}
+.testar .circuito li b{display:block;font:600 clamp(20px,1.6vw,36px)/1.12 var(--tit);color:#fff;margin-top:.16em}
+.testar .circuito li::before{top:-5px;width:11px;height:11px;animation-duration:12s;z-index:1}
+.testar .circuito li:nth-child(2)::before{animation-delay:2s}
+.testar .circuito li:nth-child(3)::before{animation-delay:4s}
+.testar .circuito li:nth-child(4)::before{animation-delay:6s}
+.testar .circuito li:nth-child(5)::before{animation-delay:8s}
+.testar .circuito li:nth-child(6)::before{animation-delay:10s}
+.testar .circuito::before,.testar .circuito::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#597275;z-index:-1}
+.testar .circuito::after{background:var(--verde);animation:trajeto-x 12s linear infinite}
+@keyframes trajeto-x{0%{transform:scaleX(0)}98%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@keyframes trajeto-y{0%{transform:scaleY(0)}98%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(min-width:1650px){
+ .testar .perfis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 clamp(44px,3.8vw,98px)}
+ .testar .perfis>li,.testar .perfis>li:first-child{grid-template-columns:minmax(0,1fr) max-content;gap:4px 12px;padding:15px 0 20px}
+ .testar .perfil-nome h3{font-size:clamp(33px,1.52vw,42px)}
+ .testar .perfil-ver{grid-column:1/-1;grid-row:2;padding-left:calc(1.05rem + 14px);font-size:1rem}
+ .testar details.perfil-passos{grid-column:2;grid-row:1;align-self:center}
+ .testar details.perfil-passos[open]{grid-row:3;grid-column:1/-1;padding-inline-start:calc(1.05rem + 14px)}
+}
+@media(min-width:900px) and (max-width:1280px){
+ .testar .abertura{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px}
+ .testar .abertura h1{font-size:4.7vw}
+ .testar .abertura .botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .testar .abertura .botoes .bt{padding:6px 4px;font-size:clamp(17px,1.8vw,22px)}
+ .amostra-rodizio{grid-template-columns:32% minmax(0,1fr)}
+ .testar .circuito li b{font-size:clamp(17px,1.72vw,20px)}
+ .testar .circuito li{font-size:14px}
+}
+@media(min-width:900px) and (max-width:969px){
+ .testar .circuito li b{font-size:16px}
+}
+@media(max-width:899.98px){
+ .entrada-marca{padding:20px 24px;gap:18px}
+ .entrada-titulo p{max-width:none}
+ .desenho-rodizio img{max-height:clamp(110px,21vh,215px)}
+ .desenho-rodizio figcaption{margin-top:8px;padding-top:6px;font-size:14px}
+ .testar .abertura{grid-template-columns:minmax(0,1fr);gap:22px}
+ .testar .abertura h1{font-size:clamp(32px,11.4vw,78px)}
+ .amostra-rodizio{grid-template-columns:30% minmax(0,1fr);gap:14px;align-items:center}
+ .amostra-rodizio figcaption p:first-child{font-size:14px}
+ .amostra-rodizio figcaption h2{font-size:clamp(19px,5.1vw,26px)}
+ .prazos-rodizio{margin:10px 0}
+ .prazos-rodizio dt{font-size:15px}
+ .prazos-rodizio dd{font-size:18px}
+ .prazos-rodizio div:first-child{margin-bottom:.32em}
+ .amostra-rodizio .vantagem{font-size:14px}
+ .testar .circuito li{font-size:14px}
+ .testar .circuito li b{font-size:17px}
+}
+@media(max-width:749.98px){
+ .testar .abertura .amostra-rodizio{display:grid;grid-template-columns:30% minmax(0,1fr);gap:6px 14px}
+ .foto-rodizio{grid-row:1/4;align-self:start}
+ .amostra-rodizio figcaption{display:contents}
+ .amostra-rodizio figcaption p:first-child,.amostra-rodizio figcaption h2,.amostra-rodizio .prazos-rodizio{grid-column:2;margin:0}
+ .amostra-rodizio .vantagem{grid-column:1/-1;margin-top:4px}
+ .testar .circuito{display:block;margin-left:4px}
+ .testar .circuito li{display:flex;align-items:baseline;justify-content:space-between;gap:5px;padding:4px 0 4px 18px;font-size:15px}
+ .testar .circuito li b{margin:0;font-size:18px}
+ .testar .circuito li::before{left:-4px;top:calc(50% - 5px)}
+ .testar .circuito::before,.testar .circuito::after{top:0;bottom:0;left:0;right:auto;width:2px;height:auto;transform-origin:top}
+ .testar .circuito::after{animation-name:trajeto-y}
+}
+@media(max-width:360px){
+ .entrada-marca{padding:16px;gap:15px}
+ .entrada-lado{padding:22px 16px}
+ .entrada-titulo h1{font-size:clamp(32px,11.8vw,40px)}
+ .entrada-titulo p{font-size:15px}
+ .desenho-rodizio figcaption{gap:4px;font-size:13px}
+ .portaria h2{font-size:31px}
+ .portaria input{min-width:0}
+ .testar .abertura .botoes .bt{font-size:17px}
+ .testar .abertura .amostra-rodizio{gap:6px 10px}
+ .testar .abertura .frase{font-size:15px}
+ .testar .circuito li{font-size:14px}
+ .testar .circuito li b{font-size:17px}
+ .testar .perfil-nome h3{font-size:20px;gap:6px}
+ .testar .perfil-nome h3::before{display:none}
+ .testar .perfil-nome button{gap:5px}
+ .testar details.perfil-passos>summary{font-size:14px}
+ .testar .perfis>li,.testar .perfis>li:first-child,.testar .perfis li:has(>details[open]){grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .testar .perfis li:has(>details[open]) .perfil-nome{grid-column:1/-1}
+}
+@media(max-width:899.98px) and (max-height:690px){
+ .desenho-rodizio img{max-height:85px}
+ .entrada-marca{gap:10px;padding-block:12px}
+ .entrada-lado{padding-block:15px}
+}

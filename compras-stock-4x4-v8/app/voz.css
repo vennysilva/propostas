@@ -1,0 +1,51 @@
+/* A ajuda usa a caixa de diálogo e o foco do resto do painel. */
+#dialogo:has(#assistente-voz){
+  width:min(34rem,100%);padding:0;border-top:0;
+  max-height:calc(100dvh - 28px);background:#fff;color:#152019
+}
+#assistente-voz{--margem:clamp(16px,2.25vw,28px)}
+#assistente-voz header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px var(--margem);background:#13241a;color:white
+}
+#assistente-voz h3{margin:0;color:white;font:700 clamp(23px,2vw,33px)/1.1 var(--tit)}
+#assistente-voz button{min-height:44px;min-width:44px;border-radius:0}
+#assistente-voz header button{color:#fff;border:1px solid #8da78f;background:none}
+#assistente-voz header button:hover{background:#324e39}
+#assistente-voz header button:focus-visible{outline-color:#a4db58}
+#voz-form{display:grid;gap:8px;margin:18px var(--margem)}
+#voz-form label{font-weight:600;line-height:1.3}
+#voz-form>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+#voz-form input{border:1px solid #758375;min-height:48px}
+#voz-form input::placeholder{color:#556056}
+#voz-form button{background:#305d15;color:#fff;border:0;padding:8px 14px}
+#voz-form button:hover{background:#254814}
+.voz-leitura{
+  padding:16px var(--margem);background:#edf4e7;
+  box-shadow:inset 5px 0 #70983d;animation:mostrar-resposta .21s ease-out
+}
+#voz-resposta{font-size:1.08rem;line-height:1.4;color:#14251b}
+.voz-leitura>div{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#assistente-voz [data-repetir]{border:1px solid #567048;background:#fff;color:#233f1c}
+#assistente-voz [data-repetir]:is(:hover,[aria-pressed=true]){background:#203b23;color:#fff}
+#voz-aviso{font-size:max(14px,.87rem);line-height:1.25;color:#3e503a;flex:1 1 200px}
+.voz-sugestoes{margin:16px var(--margem) 20px}
+.voz-sugestoes button{
+  display:flex;gap:14px;align-items:center;justify-content:space-between;
+  background:none;color:#284b1d;border:0;border-top:1px solid #bfcbbd;width:100%;
+  padding:11px 4px;line-height:1.25;font-weight:600;text-align:left
+}
+.voz-sugestoes button:hover{background:#edf4e7}
+.voz-sugestoes button::after{content:"";flex:none;border:6px solid transparent;border-left:7px solid #476c27}
+#assistente-voz .voz-sugestoes button{min-height:49px}
+@keyframes mostrar-resposta{from{transform:translateY(-4px)}to{transform:translateY(0)}}
+@media(max-width:480px){
+  #voz-form button{padding:7px 10px}
+  #voz-form input{padding:8px}
+  #voz-form input::placeholder{font-size:14px}
+  #assistente-voz header{padding-block:10px}
+  #assistente-voz header button{padding-inline:10px}
+  #voz-resposta{font-size:1rem}
+  #voz-aviso{flex-basis:100%}
+}
+#voz-pergunta{font-weight:600;line-height:1.28;margin-bottom:6px;color:#294529;overflow-wrap:anywhere}

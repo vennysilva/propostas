@@ -1,0 +1,94 @@
+/* Uma superfície contínua até ao fundo, mesmo em páginas mais altas do que a janela. */
+@media(min-width:900px){
+ body:not(.fechado){background:var(--preto)}
+ .principal{background:var(--papel)}
+ .lateral{height:100dvh;align-self:start}
+ .lateral>*,.abas button{flex-shrink:0}
+ .abas .aba-testar:not([aria-selected=true]){color:#d0dddd;border-left-color:transparent}
+ .abas .aba-testar:not([aria-selected=true]):hover{background:#1e2c2d;color:white}
+ .abas .aba-testar[aria-selected=true]{color:white;background:#263638;border-left-color:var(--verde)}
+}
+.sino>span{display:grid;justify-items:start;gap:1px;line-height:1.04}
+.sino small{font-size:13px;font-weight:500;color:#46595a}
+.sino{padding-block:4px;gap:15px}
+.preco-pesquisa{margin:8px 0 16px}
+.cronologia,.historico-pedido .nome-historico{display:none}
+@media(min-width:1700px){
+ .fichap .cronologia{display:block;border-top:1px solid var(--linha-f);margin-top:14px;padding:24px 0 16px}
+ .fichap .cronologia h3{font-size:clamp(24px,1.3vw,34px)}
+ .fichap .cronologia .trilho{margin-top:30px}
+ .cronologia .trilho li{font-family:var(--tit);font-size:clamp(17px,1vw,26px);font-weight:600;line-height:1.1;padding:18px 7px 0 0}
+ .cronologia .trilho li:not(.salto){border-top-width:4px}
+ .cronologia .trilho li::before{width:17px;height:17px;top:-10px}
+ .cronologia .trilho li.agora{color:#7b3706;border-color:#ad5817}
+ .cronologia time,.cronologia span{display:block;font:500 clamp(14px,.77vw,18px)/1.35 var(--corpo);color:var(--cinza)}
+ .cronologia time{font-variant-numeric:tabular-nums;margin:10px 0 4px;color:var(--texto)}
+ .cronologia time b{display:block;font-weight:600}
+ .fichap .cronologia+.historico-pedido .nome-percurso,.fichap .cronologia+.historico-pedido>.trilho{display:none}
+ .fichap .cronologia+.historico-pedido .nome-historico{display:inline}
+}
+@media(max-width:899.98px){
+ .abas{padding-inline:6px;gap:2px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .abas button{font-size:clamp(14px,3.8vw,18px);gap:2px;line-height:1.2}
+ .abas button .ct{white-space:nowrap;letter-spacing:0}
+ .sino{gap:7px;min-width:100px;padding:3px 8px}
+ .sino small{font-size:12px}
+ .sino i{font-size:14px}
+ .sino>span{font-size:15px}
+ .busca{min-width:0}
+}
+@media(max-width:370px){
+ html{scroll-padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+ body:not(.fechado){padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+ .abas{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2px;padding-inline:4px}
+ .abas button{min-height:46px;flex-direction:row;gap:4px;font-size:15px;border-top-width:2px}
+ .abas button i{min-width:18px;padding:0 3px}
+ .abas button:nth-child(n+5):not([aria-selected=true]){border-top:1px solid #415050}
+ .torrada{bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:325px){
+ :root{--m:12px}
+ .lateral{padding:5px 8px;gap:4px}
+ .lateral .marca-topo{min-width:60px}
+ .lateral .marca-topo img{height:30px}
+ .lateral #bt-testar{padding:0 4px;font-size:14px}
+ .ajuda-topo button{padding-inline:5px;font-size:13px}
+ .topo-barra{padding-inline:10px;gap:6px}
+ .busca{flex-basis:95px}
+ .busca-res{width:calc(100vw - 20px)}
+ #guia:not([hidden]){padding-inline:10px;gap:1px 5px}
+ #guia .guia-n{gap:1px 4px}
+ #guia .guia-n strong{font-size:16px}
+ #guia .guia-n span{font-size:13px}
+ #guia p{font-size:14px}
+}
+/* A mesma leitura do pedido no ecrã exterior e depois de abrir o telemóvel. */
+@media(max-width:335px){
+ .lateral #bt-testar{min-width:44px}
+ .pedir-topo button{white-space:nowrap;flex-shrink:0;font-size:15px}
+ .trilho{grid-template-columns:repeat(2,minmax(0,1fr))}
+ table.cs-tabela.curta td[data-r="Até à 4x4"]{grid-column:1/-1;white-space:normal}
+ table.cs-tabela.curta td.cs-escolha{grid-row:1/3}
+ #tab-est td[data-r]{grid-template-columns:minmax(0,1fr) minmax(100px,44%);gap:4px;padding-inline:6px}
+ #tab-est td[data-r]::before{font-size:14px}
+ .trilho li{font-size:14px}
+ #voz-form>div{grid-template-columns:minmax(0,1fr)}
+ #voz-form input{width:100%}
+}
+@media(max-width:335px){
+ #ficha-compras .fc-obra{font-size:14px;gap:4px 7px}
+ #ficha-compras .fc-obra strong{font-size:29px}
+ #ficha-compras .fc-obra span{font-size:16px}
+ #ficha-compras .fc h2{margin-top:5px;font-size:19px;line-height:1.04}
+ #ficha-compras .fc-estado{font-size:13px;margin-top:3px;line-height:1.25}
+ #ficha-compras .reserva{font-size:14px;margin-top:4px}
+ #ficha-compras .acao{padding:9px 8px;margin-block:8px}
+ #ficha-compras .acao:has(.cs-documento)>p{font-size:14px;line-height:1.2}
+ #ficha-compras .cs-documento{column-gap:5px;grid-template-columns: minmax(0,1.4fr) minmax(0,.78fr) minmax(0,1fr)}
+ #ficha-compras .cs-documento .campo>span{font-size:13px;white-space:nowrap}
+ #ficha-compras .cs-documento :is(input,select){font-size:14px;padding-inline:4px 1px}
+ #ficha-compras .cs-previsao summary{font-size:14px;padding-block:5px}
+ #ficha-compras .cs-form[data-cs-form=encomendar] .dica{font-size:13px;line-height:1.2}
+ #ficha-compras .cs-form .bt.grande{font-size:18px;min-height:46px;padding:6px 4px}
+ #v-relatorio .relatorio .texto{white-space:nowrap}
+}
