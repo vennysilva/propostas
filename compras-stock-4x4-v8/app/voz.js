@@ -146,18 +146,28 @@
       // Só aceitar designações ou referências do catálogo. «Preço da gasolina» fica sem resposta.
       const artigo = (preco || melhor)[1].replace(/^(?:artigo |material )?(?:referencia |ref )?/,'').replace(/ (?:sem iva|iva)$/,'');
       const termos = artigo.split(' ');
-      const conhecido = UI.estado.artigos.some(a => {
+      const encontrados = UI.estado.artigos.filter(a => {
         const palavras = UI.norm(a.id+' '+a.nome+' '+a.chaves).split(' ');
         return UI.norm(a.id) === artigo || termos.some(t => /[a-z]{3}|[a-z]\d/.test(t)) &&
           termos.every(t => palavras.includes(t) || (t.endsWith('s') && palavras.includes(t.slice(0,-1))));
       });
-      if (conhecido || /^(artigos?|materiais|material|produto)$/.test(artigo)) return preco ? 'preco' : 'melhor';
+      // Um só artigo com preço conhecido: dizer o valor. Vários ou sem preço: explicar onde se vê.
+      if (preco && encontrados.length === 1 && typeof encontrados[0].preco === 'number') {
+        artigoDoPreco = encontrados[0];
+        return 'precoArtigo';
+      }
+      if (encontrados.length || /^(artigos?|materiais|material|produto)$/.test(artigo)) return preco ? 'preco' : 'melhor';
     }
     return assuntos.find(([regra]) => regra.test(texto))?.[1];
   }
 
+  let artigoDoPreco = null;
   function resposta(id) {
     if (id === 'ecra') return explicacao();
+    if (id === 'precoArtigo' && artigoDoPreco) {
+      const a = artigoDoPreco, valor = a.preco.toLocaleString('pt-PT', {minimumFractionDigits: 2, maximumFractionDigits: 3});
+      return `${a.nome} (${a.id}): ${valor} € por ${a.un === 'un' ? 'unidade' : a.un}, sem IVA. É o preço de referência; para confirmar o valor de uma compra, veja a proposta do fornecedor.`;
+    }
     if (!temas[id]) return 'Não encontrei uma resposta para essa pergunta. Experimente uma das perguntas sugeridas neste ecrã.';
     const frase = temas[id][1];
     return typeof frase === 'function' ? frase() : frase;

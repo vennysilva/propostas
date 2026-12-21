@@ -463,7 +463,9 @@
           fi.value = '';
           fi.onchange();
           (botaoExemplo || fi).focus();
+          UI.guia?.();
         };
+        UI.guia?.();
       } catch (e) {
         if (v !== versao || !form.isConnected) return;
         imagem.textContent = usarExemplo ? 'A fotografia de exemplo não está disponível. Escolha um ficheiro do aparelho.' : e.message;

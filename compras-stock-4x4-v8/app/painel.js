@@ -59,7 +59,7 @@ function proximo(p){
 }
 // Uma linha de pedido. O número da obra vem sempre primeiro, em destaque.
 // Uma linha de pedido: a obra, o que é, o estado e um só facto (o que decide naquele perfil).
-const dcurta=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'por confirmar';
+const dcurta=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'por confirmar';
 function linhaP(p,facto){
   return `<button type="button" class="lp${p.ref===UI.foco?' sel':''}" data-ui="sel" data-ref="${esc(p.ref)}" aria-pressed="${p.ref===UI.foco}">
     ${chapa(p.obra)}<span class="lp-c"><b>${quantidadeVisivel(p)} · ${esc(p.material)}</b>
