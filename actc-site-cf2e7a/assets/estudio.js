@@ -1,7 +1,7 @@
 // Grupo ACTC · website · estúdio 3D (three.js r160)
-// As opções de cada superfície são de demonstração.
+// As opções de cada superfície são de exemplo. O three.js e as texturas vêm da pasta do próprio site.
 const A = window.ACTC, EN = A.EN;
-const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js';
+const TRES = new URL('./lib/three-r160.module.min.js', import.meta.url).href;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // medidas de exemplo (m) e a seleção a que corresponde a vista realista de cada espaço (null: não há imagem correspondente)
@@ -15,10 +15,28 @@ const SALAS = {
 };
 const SUPS = $$('.sup').map(f => f.dataset.sup);
 const MODOS = ['manter', 'excluir', 'conselho'];
-const st = { v: 4, sala: 'escritorio', fase: 2, sel: { ...SALAS.escritorio.ini }, med: { c: null, l: null, h: null, ns: false }, mexeu: false };
-try { const g = JSON.parse(A.guarda.get('actc-estudio') || 'null'); if (g && g.v === 4 && SALAS[g.sala]) { Object.assign(st, g); st.sel = { ...SALAS[st.sala].ini, ...g.sel }; } } catch (e) {}
+const novo = () => ({ v: 5, sala: 'escritorio', fase: 2, sel: { ...SALAS.escritorio.ini }, med: { c: null, l: null, h: null, ns: false }, mexeu: false, guardar: false });
+const st = novo();
+const LIM = { c: [2, 30], l: [2, 30], h: [2, 6] };
+const CHAVES = ['actc-estudio', 'actc-estudio-resumo-pt', 'actc-estudio-resumo-en'];
+// A configuração só fica no aparelho quando a pessoa assinala «Guardar…». Ao mudar de língua viaja no próprio endereço (#c=…), sem guardar nada.
+// O que vem de fora (endereço ou aparelho) é conferido campo a campo: só entram valores que existem na página.
+function repor(g, guardada) {
+  if (!g || typeof g !== 'object' || !SALAS[g.sala]) return false;
+  st.sala = g.sala; st.fase = [0, 1, 2].includes(g.fase) ? g.fase : 2; st.mexeu = !!g.mexeu; st.guardar = !!guardada;
+  st.sel = { ...SALAS[st.sala].ini };
+  SUPS.forEach(sid => { const v = g.sel && g.sel[sid]; if (typeof v === 'string' && /^[a-z]{2,12}$/.test(v) && $(`input[name="s-${sid}"][value="${v}"]`)) st.sel[sid] = v; });
+  const m = g.med || {}; ['c', 'l', 'h'].forEach(k => { st.med[k] = typeof m[k] === 'number' && m[k] >= LIM[k][0] && m[k] <= LIM[k][1] ? m[k] : null; }); st.med.ns = !!m.ns;
+  return true;
+}
+try {
+  const h = /^#c=(.+)$/.exec(location.hash);
+  if (h) { const veio = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h[1]))))); const guardada = !!A.guarda.get('actc-estudio'); repor(veio, guardada); history.replaceState(null, '', location.pathname + location.search); }
+  else { const g = JSON.parse(A.guarda.get('actc-estudio') || 'null'); if (g && g.v === 5) repor(g, true); else if (g) CHAVES.forEach(k => A.guarda.del(k)); }
+} catch (e) {}
 
-const num = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
+// medida escrita por inteiro: só algarismos, com uma vírgula ou um ponto («6», «6,5», «6.25»). «6abc», «6,5,7» e «2m» não são números.
+const num = v => (/^[0-9]{1,2}([.,][0-9]{1,2})?$/.test(String(v)) ? parseFloat(String(v).replace(',', '.')) : null);
 const lim = (v, a, b) => Math.min(b, Math.max(a, v));
 const dim = k => { const s = SALAS[st.sala], v = st.med.ns ? null : st.med[k]; return k === 'h' ? (v ? lim(v, 2.3, 4.5) : s.h) : (v ? lim(v, 2.5, 14) : s[k]); };
 const fmt = (n, en) => { const s = String(Math.round(n * 100) / 100); return en ? s : s.replace('.', ','); };
@@ -33,20 +51,22 @@ function linhas(en) {
   else if (m.c || m.l || m.h) med = [m.c ? (en ? 'length ' : 'comprimento ') + fmt(m.c, en) + ' m' : null, m.l ? (en ? 'width ' : 'largura ') + fmt(m.l, en) + ' m' : null, m.h ? (en ? 'ceiling height ' : 'pé-direito ') + fmt(m.h, en) + ' m' : null].filter(Boolean).join('; ');
   else med = en ? 'not provided' : 'por indicar';
   o.push([en ? 'Measurements' : 'Medidas', med]);
-  if (!m.ns && m.c && m.l) o.push([en ? 'Preliminary floor area' : 'Área de pavimento preliminar', fmt(m.c * m.l, en) + ' m²']);
+  if (!m.ns && m.c && m.l) o.push([en ? 'Floor area, from your measurements' : 'Área de pavimento, pelas medidas indicadas', fmt(m.c * m.l, en) + ' m²']);
   $$('.sup').forEach(f => o.push([en ? f.dataset.en : f.dataset.pt, rotulo(f.dataset.sup, en)]));
   return o;
 }
 function texto(en) {
-  return [en ? 'Studio configuration (demonstration options)' : 'Configuração do estúdio (opções de demonstração)'].concat(linhas(en).map(l => l[0] + ': ' + l[1])).join('\n');
+  return [en ? 'Studio configuration (example options)' : 'Configuração do estúdio (opções de exemplo)'].concat(linhas(en).map(l => l[0] + ': ' + l[1])).join('\n');
 }
-function corresponde() { const r = SALAS[st.sala].ref; return !!r && Object.keys(r).every(k => st.sel[k] === r[k]); }
+// a imagem realista mostra o espaço de exemplo: só corresponde quando a seleção é a da imagem e as medidas escritas, se as houver,
+// ficam a menos de 15 % das do exemplo
+function medidasDoExemplo() { const s = SALAS[st.sala]; return st.med.ns || ['c', 'l', 'h'].every(k => st.med[k] == null || Math.abs(st.med[k] - s[k]) <= s[k] * .15); }
+function corresponde() { const r = SALAS[st.sala].ref; return !!r && Object.keys(r).every(k => st.sel[k] === r[k]) && medidasDoExemplo(); }
 function pintar() {
   const dl = $('#resumo'); dl.textContent = '';
   linhas(EN()).forEach(([a, b]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; dl.append(dt, dd); });
   $('#naocorr').hidden = corresponde();
-  A.guarda.set('actc-estudio', JSON.stringify(st));
-  A.guarda.set('actc-estudio-resumo-pt', texto(false)); A.guarda.set('actc-estudio-resumo-en', texto(true));
+  if (st.guardar) { A.guarda.set('actc-estudio', JSON.stringify(st)); A.guarda.set('actc-estudio-resumo-pt', texto(false)); A.guarda.set('actc-estudio-resumo-en', texto(true)); }
 }
 
 // ---------- controlos da página ----------
@@ -64,6 +84,7 @@ function porNaPagina() {
   SUPS.forEach(sid => $$(`input[name="s-${sid}"]`).forEach(i => i.checked = i.value === st.sel[sid]));
   [['m-c', 'c'], ['m-l', 'l'], ['m-h', 'h']].forEach(([id, k]) => { $('#' + id).value = st.med[k] == null ? '' : fmt(st.med[k], EN()); }); $('#m-ns').checked = !!st.med.ns;
   ['m-c', 'm-l', 'm-h'].forEach(i => $('#' + i).disabled = !!st.med.ns);
+  $('#cfg-guardar').checked = !!st.guardar;
 }
 let construir = () => {}, vista = () => {}, zoom = () => {};
 function mudou(reconstroi = true) { pintar(); if (reconstroi) construir(); }
@@ -74,34 +95,50 @@ $$('input[name="sala"]').forEach(i => i.addEventListener('change', () => {
 $$('input[name="fase"]').forEach(i => i.addEventListener('change', () => { st.fase = +i.value; mudou(); realSync(); }));
 SUPS.forEach(sid => $$(`input[name="s-${sid}"]`).forEach(i => i.addEventListener('change', () => { st.sel[sid] = i.value; st.mexeu = true; mudou(); })));
 // medidas: aceita vírgula ou ponto; fora dos limites avisa e não usa o valor
-const LIM = { c: [2, 30], l: [2, 30], h: [2, 6] }, CAMPOS = [['m-c', 'c'], ['m-l', 'l'], ['m-h', 'h']];
+const CAMPOS = [['m-c', 'c'], ['m-l', 'l'], ['m-h', 'h']];
+let medMas = false;
+// o modelo desenha entre 2,5 e 14 m de lado e entre 2,3 e 4,5 m de pé-direito: fora disso avisa-se que o desenho não está à escala
+const foraDoDesenho = () => !st.med.ns && ((st.med.c && (st.med.c < 2.5 || st.med.c > 14)) || (st.med.l && (st.med.l < 2.5 || st.med.l > 14)) || (st.med.h && (st.med.h < 2.3 || st.med.h > 4.5)));
 function lerMedidas() {
   let mau = false;
-  CAMPOS.forEach(([id, k]) => { const el = $('#' + id), txt = el.value.trim(), n = num(txt), ok = txt === '' || (n !== null && n >= LIM[k][0] && n <= LIM[k][1]); st.med[k] = ok && txt !== '' ? n : null; el.setAttribute('aria-invalid', String(!ok)); if (!ok) mau = true; });
+  CAMPOS.forEach(([id, k]) => {
+    const el = $('#' + id), txt = el.value.trim(), n = num(txt), fora = n !== null && (n < LIM[k][0] || n > LIM[k][1]), ok = txt === '' || (n !== null && !fora), e = $('#' + id + '-e');
+    st.med[k] = ok && txt !== '' ? n : null; el.setAttribute('aria-invalid', String(!ok)); if (!ok) mau = true;
+    // o erro aparece junto do campo, a dizer o que está mal
+    e.hidden = ok || st.med.ns;
+    e.textContent = ok ? '' : fora ? A.tx(`Entre ${LIM[k][0]} e ${LIM[k][1]} m.`, `Between ${LIM[k][0]} and ${LIM[k][1]} m.`) : A.tx('Só o número: por exemplo 6,5.', 'Number only: for example 6.5.');
+  });
   $('#m-aviso').hidden = !mau || st.med.ns;
+  medMas = mau && !st.med.ns;
+  $('#m-rep').hidden = !foraDoDesenho();
 }
+A.medidasMas = () => { lerMedidas(); if (medMas) { const el = $('.med [aria-invalid="true"]'); if (el) { el.scrollIntoView({ behavior: 'instant', block: 'center' }); el.focus({ preventScroll: true }); } } return medMas; };
+A.pavimentoEscolhido = () => !MODOS.includes(st.sel.pavimento);
+// as medidas seguem para o servidor em três campos numéricos e numa escolha expressa («Não sei»): vazio fica vazio, nunca zero
+A.medidasEstudio = () => ({ c: st.med.ns || st.med.c == null ? '' : String(st.med.c), l: st.med.ns || st.med.l == null ? '' : String(st.med.l), h: st.med.ns || st.med.h == null ? '' : String(st.med.h), ns: st.med.ns ? '1' : '' });
 CAMPOS.forEach(([id]) => $('#' + id).addEventListener('input', () => { lerMedidas(); mudou(); vista(null, true); }));
 $('#m-ns').addEventListener('change', e => { st.med.ns = e.target.checked; CAMPOS.forEach(([id]) => $('#' + id).disabled = st.med.ns); lerMedidas(); mudou(); vista(null, true); });
 $$('[data-vista]').forEach(b => b.addEventListener('click', () => { palco.dataset.vista = b.dataset.vista; vista(b.dataset.vista); }));
 $$('[data-zoom]').forEach(b => b.addEventListener('click', () => zoom(+b.dataset.zoom)));
 $$('[data-alt]', $('.alt')).forEach(b => b.addEventListener('click', () => { palco.dataset.alt = b.dataset.alt; $$('[data-alt]', $('.alt')).forEach(x => x.setAttribute('aria-pressed', String(x === b))); realSync(); }));
 addEventListener('resize', () => realSync());
-document.addEventListener('actc-lingua', pintar);
-$('#f-est').addEventListener('submit', e => {
-  e.preventDefault(); const f = e.target; if (!f.reportValidity()) return;
-  const cab = EN() ? f.dataset.tituloEn : f.dataset.titulo;
-  A.mostrar($('#saida-est'), cab, [cab, ''].concat(A.resumoForm(f), ['', texto(EN())]).join('\n'));
-});
-porNaPagina(); realSync(st.sala !== 'escritorio'); pintar();
+// o envio do pedido é feito pelo site.js; daqui segue a configuração
+A.configEstudio = () => texto(EN());
+// guardar no aparelho só com o visto; retirar o visto apaga o que lá estava
+$('#cfg-guardar').addEventListener('change', e => { st.guardar = e.target.checked; if (!st.guardar) CHAVES.forEach(k => A.guarda.del(k)); pintar(); });
+$('#cfg-apagar').addEventListener('click', () => { CHAVES.forEach(k => A.guarda.del(k)); Object.assign(st, novo()); porNaPagina(); lerMedidas(); realSync(true); mudou(); vista('geral', true); });
+// mudar de língua: a configuração segue no endereço da outra página
+$$('.lang a, .pe-l a[hreflang]').forEach(a => a.addEventListener('click', () => { try { a.href = a.href.split('#')[0] + '#c=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(st))))); } catch (e) {} }));
+porNaPagina(); lerMedidas(); realSync(st.sala !== 'escritorio'); pintar();
 const alvoS = new URLSearchParams(location.search).get('s');
-if (alvoS && $('#sup-' + alvoS)) setTimeout(() => $('#sup-' + alvoS).scrollIntoView({ block: 'start' }), 300);
+if (alvoS && SUPS.includes(alvoS) && $('#sup-' + alvoS)) setTimeout(() => $('#sup-' + alvoS).scrollIntoView({ block: 'start' }), 300);
 
 // ---------- 3D ----------
 const cv = $('#c3d');
 async function tres() {
   let T, renderer;
   try {
-    T = await import(CDN);
+    T = await import(TRES);
     renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'low-power' });
   } catch (e) { cv.hidden = true; $('#sem3d').hidden = false; $('.zoom').hidden = true; $('.vistas').hidden = true; window.__estudio = { pronto: false, st }; return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -120,7 +157,7 @@ async function tres() {
   const sala = new T.Group(); cena.add(sala);
 
   // texturas: alcatifa, vinílico e nogueira tirados das imagens realistas; as outras desenhadas
-  const img = await Promise.all(['alcatifa', 'vinilico', 'nogueira'].map(n => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = `assets/tex-${n}.webp`; })));
+  const img = await Promise.all(['alcatifa', 'vinilico', 'nogueira'].map(n => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = new URL(`./tex-${n}.webp`, import.meta.url).href; })));
   const base = {};
   let sem = 7; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
   function desenho(nome, fn, tam = 256) { const c = document.createElement('canvas'); c.width = c.height = tam; const x = c.getContext('2d'); fn(x, tam); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; base[nome] = t; }
