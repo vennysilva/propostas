@@ -16,7 +16,7 @@ button{margin-top:1rem;width:100%;min-height:50px;font:inherit;font-weight:700;b
 <button type="submit">Abrir</button><div id="erro" role="alert"></div></form>
 <small>Grupo ACTC</small></main>
 <script>
-const CONF={"sal": "/zHd3um7t9j5PwYJ9Dfiyw==", "iteracoes": 600000};
+const CONF={"sal": "kJEi2gKw15kwgHkKTfd6qQ==", "iteracoes": 600000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const f=document.getElementById('f'),erro=document.getElementById('erro');
 async function abrir(codigo){
@@ -29,7 +29,7 @@ const txt=await new Response(new Blob([z]).stream().pipeThrough(new Decompressio
 if(CONF.grupo){try{sessionStorage.setItem(CONF.grupo,codigo);}catch(x){}}
 document.open();document.write(txt);document.close();}
 f.addEventListener('submit',async e=>{e.preventDefault();erro.textContent='A abrir…';
-try{await abrir(document.getElementById('c').value.trim());}catch(x){erro.textContent='Palavra-passe errada. Tente de novo.';}});
+try{await abrir(document.getElementById('c').value.replace(/\s/g,'').toLowerCase());}catch(x){erro.textContent='Palavra-passe errada. Tente de novo.';}});
 document.getElementById('ver').addEventListener('click',e=>{const c=document.getElementById('c'),v=c.type==='password';c.type=v?'text':'password';e.currentTarget.textContent=v?'Esconder':'Mostrar';e.currentTarget.setAttribute('aria-pressed',v);});
 (async()=>{if(!CONF.grupo)return;let g=null;try{g=sessionStorage.getItem(CONF.grupo);}catch(x){}
 if(!g)return;f.hidden=true;erro.textContent='A abrir…';
